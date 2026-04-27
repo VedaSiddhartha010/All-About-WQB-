@@ -232,3 +232,9 @@ rel_days_since_max = rank(ts_arg_max(close, 30));
 decline_pct = (vwap - close) / close;
 decline_pct / min( ts_decay_linear(rel_days_since_max, decay_days), 0.20)
 ```
+
+# Trial and error
+```
+(rank(decay_linear(correlation(vwap, sum(adv5, 26.4719), 4.58418), 7.18088)) -
+rank(decay_linear(Ts_Rank(Ts_ArgMin(correlation(rank(open), rank(adv15), 20.8187), 8.62571), 6.95668), 8.07206)))
+```
